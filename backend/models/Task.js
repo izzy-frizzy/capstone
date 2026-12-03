@@ -5,11 +5,13 @@ export const STATUSES = ['To Do', 'In Progress', 'Done'];
 const taskSchema = new mongoose.Schema(
   {
     title: { type: String, required: [true, 'Task title is required'], trim: true, maxlength: 120 },
-    description: { type: String, trim: true, maxlength: 1000, default: '' },
+    description: { type: String, trim: true, maxLength: 1000, default: '' },
     status: { type: String, enum: { values: STATUSES, message: 'Invalid status' }, default: 'To Do' },
     project: { type: mongoose.Schema.Types.ObjectId, ref: 'Project', required: true, index: true },
   },
   { timestamps: true }
 );
 
-export default mongoose.model('Task', taskSchema);
+const Tasks = mongoose.model('Task', taskSchema);
+
+export default Tasks;

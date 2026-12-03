@@ -1,6 +1,6 @@
-import mongoose from 'mongoose';
+import mongoose, { Schema }from 'mongoose';
 
-const projectSchema = new mongoose.Schema(
+const projectSchema = new Schema(
   {
     name: { type: String, required: [true, 'Project name is required'], trim: true, maxlength: 100 },
     description: { type: String, trim: true, maxLength: 500, default: '' },
@@ -10,4 +10,6 @@ const projectSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-export default mongoose.model('Project', projectSchema);
+const Projects = mongoose.model('Project', projectSchema);
+
+export default Projects;
