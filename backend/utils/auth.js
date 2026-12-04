@@ -4,6 +4,7 @@ import User from '../models/User.js';
 import Project from '../models/Project.js'
 
 // Authentication: checks the JWT and sets req.user
+// If the token is valid, we load that user into req.user so route handlers know who is asking.
 export const protect = async (req, res, next) => {
   try {
     const token = req.headers.authorization?.split(' ')[1];

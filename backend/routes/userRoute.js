@@ -5,6 +5,8 @@ import { protect } from '../utils/auth.js';
 
 const router = Router();
 
+// Builds a login token and sends it back with the user's public details.
+// The token is a signed JWT containing the user's ID. The client stores it and sends it
 const sendToken = (res, status, user) => {
   const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '2h' });
   res.status(status).json({ token, user: { _id: user._id, name: user.name, email: user.email } });
