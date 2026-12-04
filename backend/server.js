@@ -1,11 +1,12 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import mongoose from 'mongoose';
+import './config/connection.js';
 import userRoutes from './routes/userRoute.js';
 import projectRoutes from './routes/projectRoute.js';
 
 const app = express();
+const PORT = process.env.PORT || 3001;
 app.use(cors({ origin: 'http://localhost:5173'}));
 app.use(express.json());
 
@@ -23,5 +24,4 @@ app.use((err, req, res, next) => {
   res.status(status).json({ message });
 });
 
-await mongoose.connect(process.env.MONGO_URI);
-app.listen(process.env.PORT || 5000, () => console.log('API running'));
+app.listen(PORT , () => console.log(`Listening on http://localhost:${PORT}`));
