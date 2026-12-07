@@ -8,7 +8,7 @@ export default function ProjectForm ({initial = {}, submitLabel, onSubmit, onCan
         e.preventDefault();
         onSubmit({name,description});
     };
-    
+
     return(
     <form className='card form' onSubmit={handleSubmit}>
         <label>
@@ -24,6 +24,6 @@ export default function ProjectForm ({initial = {}, submitLabel, onSubmit, onCan
             <button type= "button className = "btn btn-ghost onClick = {onCancel}>Cancel</button>
         </div>
     </form>
-)
+    );
 }
 
