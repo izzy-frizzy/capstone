@@ -12,6 +12,24 @@ export default function TaskForm({ initial = {}, submitLabel, onSubmit, onCancel
         onSubmit({title,description,status});
     };
     
+    return (
+        <form className='card form' onSubmit= {handleSubmit}>
+            <label>
+                Task title
+                <input value={title} onChange={(e) =>setTitle(e.target.value)} required maxLength={120} />
+            </label>
+            <label>
+                description
+                <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} maxLength={1000} />
+            </label>
+            <label>
+                Status
+                <select value={status} onChange={(e) => setStatus(e.target.value)}>
+                    {STATUSES.map((s) => <option key={s}>{s}</option>)}
+                </select>
+            </label>
+        </form>
+    )
 
 
 }
