@@ -1,7 +1,9 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
 import Login from './pages/login.jsx';
 import Register from './pages/register.jsx'
+import Dashboard from './pages/Dashboard.jsx';
 import './App.css'
 
 function App() {
@@ -13,6 +15,9 @@ function App() {
       <Routes>
         <Route path="/login" element={<Login/>}/>
         <Route path="/register" element={<Register/>}/>
+        <Route element={<ProtectedRoute />}>
+            <Route path="/" element={<Dashboard />} />
+            </Route>
       </Routes>
 
     </main>
