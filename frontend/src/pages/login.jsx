@@ -18,7 +18,12 @@ const handleSubmit = async (e) =>{
     // Send the user back to the page they were trying to reach, or the dashboard
     navigate(location.state?.from?.pathname || '/', {replace: true});
     
-}
+    };
+    return(
+        <div className="auth-wrap">
+            <form className="card form auth-card" on submit={handleSubmit}
+        </div>
+    )
 }
 
 
