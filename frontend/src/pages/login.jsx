@@ -1,0 +1,25 @@
+import { useState } from "react";
+import {Link, Navigate, useLocation, useNavigate, useNavigation} from 'react-router-dom'
+import {useAuth} from '../context/authContext.jsx';
+
+export default function Login(){
+    const {user, login} =useAuth();
+    const navigate= useNavigate();
+    const location = useLocation();
+    const[email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+
+    //if the user is already logged in theres nothing to do here
+if(user)return<Navigate to= "/" replace/>;
+
+const handleSubmit = async (e) =>{
+    e.preventDefault();
+    await login(email, password);// if the login fails this throws, so the user stays on this page
+    // Send the user back to the page they were trying to reach, or the dashboard
+    navigate(location.state?.from?.pathname || '/', {replace: true});
+    
+}
+}
+
+
+
