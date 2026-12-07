@@ -28,8 +28,12 @@ export default function TaskForm({ initial = {}, submitLabel, onSubmit, onCancel
                     {STATUSES.map((s) => <option key={s}>{s}</option>)}
                 </select>
             </label>
+            <div className='row'>
+                <button className='btn btn-primary'>{submitLabel}</button>
+                <button type='button' className='btn btn-ghost' onclick ={onCancel}>Cancel</button>
+            </div>
         </form>
-    )
+    );
 
 
 }
