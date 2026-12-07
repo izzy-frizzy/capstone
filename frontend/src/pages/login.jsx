@@ -21,9 +21,21 @@ const handleSubmit = async (e) =>{
     };
     return(
         <div className="auth-wrap">
-            <form className="card form auth-card" on submit={handleSubmit}
+            <form className="card form auth-card" on submit={handleSubmit}>
+                <h1>Welcome back</h1>
+                <label>
+                    Email
+                    <input type="email" value={email} onChange={(e) =>setEmail(e.target.value)} required autoComplete="email"/>
+                </label>
+                <label>
+                    Password
+                    <input type="password" value = {password} onChange={(e) => setPassword(e.target.value)} required autocomplete="current-password"/>
+                </label>
+                <button className="btn btn-primary"> Log in</button> 
+                <p className="muted center">don't have a profile?<Link to="/register">Create and account</Link></p>
+            </form>
         </div>
-    )
+    );
 }
 
 
