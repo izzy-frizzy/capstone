@@ -40,4 +40,15 @@ export default function ProjectDetails(){
         setAddingTask(false);
     };
 
+    const updateTask = async(taskId, data)=>{
+        const update = await api(`/projects/${id}/tasks/${taskId}`, {method: 'PUT', body: data});
+        setTasks(tasks.map((t) => (t._id === taskId ? update : t)));
+    };
+
+    const deleteTask = async(taskId)=> {
+        await api(`/projects/${id}/tasks/${taskId}`, {method:'DELETE'});
+        setTasks(tasks.filter((t) => t._id !== taskId));
+    };
+    
+
 }
