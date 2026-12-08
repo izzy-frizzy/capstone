@@ -9,14 +9,14 @@ export default function ProjectDetails(){
     const { id } = useParams();
     const navigate = useNavigate();
     const[project, setProject] = useState(null);
-    const[task, setTask] = useState([]);
+    const[tasks, setTasks] = useState([]);
     const[editing, setEditing] = useState(false);
     const [addingTask, setAddingTask] = useState(false);
     const[error, setError] = useState('');
 
     useEffect(() =>{
         Promise.all([api(`/project/${id}`), api(`/projects/${id}/tasks`)])
-        .then(([p,t]) => {setProject(p); setTask(t);})
+        .then(([p,t]) => {setProject(p); setTasks(t);})
         .catch((err) => setError(err.message)); // if missing or server down
     }, [id]);
 
@@ -24,4 +24,20 @@ export default function ProjectDetails(){
         setProject(await api(`/project/${id}`, {method:'PUT', body:data}));
         setEditing(false);
     };
+
+    const deleteProject = async () => {
+        if(!window.confirm('Delete this project and all of its tasks?'))return;
+        try{
+            await api(`/projects/${id}`, {method:'DELETE'});
+            navigate('/');
+        }catch(err){
+            setError(err.message);
+        }
+    };
+    const addTask = async(data)=>{
+        const task = await api(`/project/${id}/tasks`, {method: 'POST', body:data});
+        setTasks([...tasks,task]);
+        setAddingTask(false);
+    };
+
 }
