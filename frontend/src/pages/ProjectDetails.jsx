@@ -89,6 +89,31 @@ export default function ProjectDetails(){
                 <h2>Tasks</h2>
                 {!addingTask && <button className='btn btn-primary' onClick={() => setAddingTask(true)}>Add Task</button>}
             </div>
+            {addingTask && <TaskForm submitLabel="Add Task" onSubmit={addTask} onCancel={()=> setAddingTask(false)} /> }
+
+                {tasks.length === 0  && !addingTask (
+                    <div className='card empty'>
+                        <p className='muted'>NO Tasks yet. Add one to get started</p>
+                    </div>
+                )}
+                <div className='board'>
+                    {STATUSES.map((status) =>{
+                        const column = tasks.filter((t) => t.status == status);
+                        return(
+                            <div key={status} className={`column col-${status.replace(/\s/g, '').toLocaleLowerCase()}`}>
+                                <h3>{status}
+                                    <span className='count'>{column.length}</span>
+                                </h3>
+                                {column.map((t)=>(
+                                    <TaskCard key={t._id} 
+                                    task={t} 
+                                    onUpdate={updateTask} 
+                                    onDelete={deleteTask} />
+                                ))}
+                                </div>
+                        );
+                    })}
+                </div>
         </section>
     )
 
