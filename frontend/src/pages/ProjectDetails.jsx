@@ -13,4 +13,15 @@ export default function ProjectDetails(){
     const[editing, setEditing] = useState(false);
     const [addingTask, setAddingTask] = useState(false);
     const[error, setError] = useState('');
+
+    useEffect(() =>{
+        Promise.all([api(`/project/${id}`), api(`/projects/${id}/tasks`)])
+        .then(([p,t]) => {setProject(p); setTask(t);})
+        .catch((err) => setError(err.message)); // if missing or server down
+    }, [id]);
+
+    const updateProject = async(data) => {
+        setProject(await api(`/project/${id}`, {method:'PUT', body:data}));
+        setEditing(false);
+    };
 }
