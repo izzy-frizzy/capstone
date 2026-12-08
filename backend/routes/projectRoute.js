@@ -14,6 +14,7 @@ router.get('/', async (req, res) => {
 });
 
 // POST /api/projects: create a project.
+// Only name and description are taken from the request. The owner is always the logged-in
 // user and is never read from the body, so nobody can create a project in someone else's name.
 router.post('/', async (req, res) => {
   const { name, description } = req.body; // only these fields are read from the request
@@ -25,21 +26,22 @@ router.post('/', async (req, res) => {
 router.get('/:id', ownsProject, (req, res) => res.json(req.project));
 
 // PUT /api/projects/:id: edit name and description.
-// { new: true } returns the updated project instead of the old one.
+// { returnDocument: 'after' } returns the updated project instead of the old one.
 // { runValidators: true } applies the schema rules (length limits, required name) to updates too.
 router.put('/:id', ownsProject, async (req, res) => {
   const { name, description } = req.body;
-  res.json(await Project.findByIdAndUpdate(req.project._id, { name, description }, { new: true, runValidators: true }));
+  res.json(await Project.findByIdAndUpdate(req.project._id, { name, description }, { returnDocument: 'after', runValidators: true }));
 });
 
 // DELETE /api/projects/:id: delete the project and everything in it.
+// Tasks are deleted first so none are left behind pointing at a project that no longer exists.
 router.delete('/:id', ownsProject, async (req, res) => {
   await Task.deleteMany({ project: req.project._id });
   await req.project.deleteOne();
   res.json({ message: 'Project deleted' });
 });
 
-// Tasks (see routes/tasks.js)
+// Tasks (see routes/tasks.js). Anything under /api/projects/:id/tasks is handled there.
 router.use('/:id/tasks', taskRoutes);
 
 export default router;
