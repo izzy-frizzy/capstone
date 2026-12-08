@@ -49,6 +49,47 @@ export default function ProjectDetails(){
         await api(`/projects/${id}/tasks/${taskId}`, {method:'DELETE'});
         setTasks(tasks.filter((t) => t._id !== taskId));
     };
-    
+
+    if(!project && error){
+        return(
+            <section>
+                <Link to="/" className='back'>back to all projects</Link>
+                <p className='error' role='alert'>{error}</p>
+            </section>
+        );
+    }
+    if(!project) return null;
+
+    return(
+        <section>
+            <Link to='/' className='back'>back to all projects</Link>
+
+            {error && <p className='error' role='alert'>{error}</p>}
+            {editing ? (
+                <projectForm 
+                initial={project} 
+                submitLabel="save changes" 
+                onsubmit={updateProject} 
+                onCancel={() => setEditing(false)}/>
+            ) :
+            (
+                <div className='page-head'>
+                    <div>
+                        <h1>{project.name}</h1>
+                        <p className='muted'>{project.description || 'no description'}</p>
+                    </div>
+                    <div className='row'>
+                        <button className='btn btn-ghost' onClick={()=> setEditing(true)}>Edit</button>
+                        <button className='btn btn-danger' onClick={deleteProject}>Delete</button>
+                    </div>
+                </div>
+            )}
+
+            <div className='page-head'>
+                <h2>Tasks</h2>
+                {!addingTask && <button className='btn btn-primary' onClick={() => setAddingTask(true)}>Add Task</button>}
+            </div>
+        </section>
+    )
 
 }
