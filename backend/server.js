@@ -1,11 +1,12 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import './config/connection.js';
+import connect from './config/connection.js';
 import userRoutes from './routes/userRoute.js';
 import projectRoutes from './routes/projectRoute.js';
 
 const app = express();
+connect();
 const PORT = process.env.PORT || 3001;
 app.use(cors({ origin: 'http://localhost:5173'}));
 app.use(express.json());
