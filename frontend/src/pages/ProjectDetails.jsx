@@ -6,6 +6,7 @@ import TaskForm, { STATUSES } from '../components/TaskForm.jsx';
 import TaskCard from '../components/TaskCard.jsx';
 
 export default function ProjectDetails() {
+  
   const { id } = useParams();
   const navigate = useNavigate();
   const [project, setProject] = useState(null);

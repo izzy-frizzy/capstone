@@ -2,6 +2,7 @@ import { useState } from 'react';
 import TaskForm, { STATUSES } from './TaskForm.jsx';
 
 export default function TaskCard({ task, onUpdate, onDelete }) {
+  
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState('');
 

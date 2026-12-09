@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/authContext.jsx';
 
 export default function Login() {
+  
   const { user, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

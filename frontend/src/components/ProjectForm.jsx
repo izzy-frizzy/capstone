@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 // Used for both creating and editing a project
 export default function ProjectForm({ initial = {}, submitLabel, onSubmit, onCancel }) {
+  
   const [name, setName] = useState(initial.name || '');
   const [description, setDescription] = useState(initial.description || '');
 
