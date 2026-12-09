@@ -90,7 +90,7 @@ export default function ProjectDetails() {
       {addingTask && <TaskForm submitLabel="Add task" onSubmit={addTask} onCancel={() => setAddingTask(false)} />}
 
       {tasks.length === 0 && !addingTask && (
-        <div className="card empty"><p className="muted">No tasks yet. Add one to get this project moving.</p></div>
+        <div className="card empty"><p className="muted">No tasks yet. Add one to get started.</p></div>
       )}
 
       <div className="board">
