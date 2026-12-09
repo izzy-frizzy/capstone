@@ -8,7 +8,7 @@ import projectRoutes from './routes/projectRoute.js';
 const app = express();
 connect();
 const PORT = process.env.PORT || 3001;
-app.use(cors({ origin: 'http://localhost:5173'}));
+app.use(cors({ origin: process.env.CLIENT_ORIGIN }));
 app.use(express.json());
 
 app.use('/api/auth', userRoutes);
